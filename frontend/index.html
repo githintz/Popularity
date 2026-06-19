@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popular Times Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>📊 Popular Times Visualizer</h1>
+      <p class="subtitle">
+        Paste a Google Maps link (or a place name) to see when a place is busy.
+      </p>
+      <form id="search-form" class="search">
+        <input
+          id="url-input"
+          type="text"
+          placeholder="https://maps.app.goo.gl/…  or  'Blue Bottle Coffee SF'"
+          autocomplete="off"
+        />
+        <button type="submit" id="search-btn">Visualize</button>
+        <button type="button" id="demo-btn" class="ghost">Try demo</button>
+      </form>
+      <div id="status" class="status" hidden></div>
+    </header>
+
+    <main id="results" class="results" hidden>
+      <section class="place-header">
+        <h2 id="place-name"></h2>
+        <a id="place-link" href="#" target="_blank" rel="noopener">View on Google Maps ↗</a>
+      </section>
+
+      <div class="grid">
+        <!-- Best time card -->
+        <section class="card best-time" id="best-time-card">
+          <h3>Best time to visit</h3>
+          <div class="best-window" id="best-window">—</div>
+          <p class="best-sub" id="best-sub"></p>
+          <div class="best-meta" id="best-meta"></div>
+        </section>
+
+        <!-- Now card -->
+        <section class="card now-card">
+          <h3>Right now</h3>
+          <div class="now-value" id="now-value">—</div>
+          <p class="best-sub" id="now-sub"></p>
+        </section>
+      </div>
+
+      <!-- Day selector + bar chart -->
+      <section class="card chart-card">
+        <div class="chart-head">
+          <h3>Hourly busyness</h3>
+          <div class="day-tabs" id="day-tabs"></div>
+        </div>
+        <div class="bar-chart" id="bar-chart"></div>
+        <div class="hour-axis" id="hour-axis"></div>
+        <div class="legend peaks-legend" id="peaks-legend"></div>
+      </section>
+
+      <!-- Weekly heatmap -->
+      <section class="card heatmap-card">
+        <h3>Weekly heatmap</h3>
+        <div class="heatmap" id="heatmap"></div>
+        <div class="legend">
+          <span>Less busy</span>
+          <div class="legend-gradient"></div>
+          <span>Busier</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Data scraped from public Google Maps pages • No API key required
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

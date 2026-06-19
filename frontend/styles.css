@@ -1,0 +1,222 @@
+:root {
+  --bg: #0f1115;
+  --panel: #181b22;
+  --panel-2: #1f2330;
+  --text: #e8eaed;
+  --muted: #9aa0aa;
+  --accent: #4f8cff;
+  --accent-2: #7c5cff;
+  --good: #34c77b;
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  /* busyness scale */
+  --c0: #232838;
+  --c1: #2a3a6b;
+  --c2: #2f5fb0;
+  --c3: #3f86e0;
+  --c4: #f0a23a;
+  --c5: #ef5b5b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 70% -10%, #1b2030 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app { max-width: 1040px; margin: 0 auto; padding: 32px 20px 60px; }
+
+.hero { text-align: center; margin-bottom: 28px; }
+.hero h1 { font-size: 2rem; margin: 0 0 6px; }
+.subtitle { color: var(--muted); margin: 0 0 22px; }
+
+.search {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+#url-input {
+  flex: 1 1 360px;
+  min-width: 240px;
+  padding: 13px 16px;
+  border-radius: var(--radius);
+  border: 1px solid #2c313d;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+}
+#url-input:focus { border-color: var(--accent); }
+
+button {
+  padding: 13px 20px;
+  border-radius: var(--radius);
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  transition: transform 0.08s ease, opacity 0.2s;
+}
+button:hover { transform: translateY(-1px); }
+button:disabled { opacity: 0.5; cursor: progress; transform: none; }
+button.ghost { background: var(--panel-2); color: var(--text); border: 1px solid #2c313d; }
+
+.status {
+  margin: 18px auto 0;
+  max-width: 640px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+.status.loading { background: #1d2433; color: var(--accent); }
+.status.error { background: #34191c; color: #ff8e8e; border: 1px solid #5a2a2e; }
+
+.results { margin-top: 14px; }
+.place-header { margin: 8px 0 18px; }
+.place-header h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.place-header a { color: var(--accent); text-decoration: none; font-size: 0.88rem; }
+.place-header a:hover { text-decoration: underline; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--panel);
+  border: 1px solid #232733;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.card h3 { margin: 0 0 12px; font-size: 0.95rem; color: var(--muted); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em; }
+
+.best-time { background: linear-gradient(135deg, #133024, #16261f); border-color: #1e4a36; }
+.best-window { font-size: 1.7rem; font-weight: 700; color: var(--good); }
+.best-sub { color: var(--muted); margin: 6px 0 0; font-size: 0.9rem; }
+.best-meta { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+
+.now-value { font-size: 1.7rem; font-weight: 700; }
+
+/* Day tabs */
+.chart-head { display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; }
+.day-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.day-tab {
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--panel-2);
+  border: 1px solid #2c313d;
+  color: var(--muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.day-tab.active { background: var(--accent); border-color: var(--accent); color: white; }
+.day-tab.today::after { content: " •"; color: var(--good); }
+
+/* Bar chart */
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  align-items: end;
+  gap: 3px;
+  height: 200px;
+  margin-top: 18px;
+  padding-top: 22px;
+}
+.bar {
+  position: relative;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--c2);
+  min-height: 3px;
+  transition: filter 0.15s;
+}
+.bar:hover { filter: brightness(1.25); }
+.bar.peak { background: linear-gradient(180deg, var(--c5), var(--c4)); }
+.bar.now { outline: 2px solid white; outline-offset: 1px; }
+.bar .bar-label {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.bar .tip {
+  position: absolute;
+  bottom: 105%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  z-index: 5;
+}
+.bar:hover .tip { opacity: 1; }
+
+.hour-axis {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  margin-top: 6px;
+}
+.hour-axis span { font-size: 0.6rem; color: var(--muted); text-align: center; }
+
+.peaks-legend { flex-wrap: wrap; gap: 14px; justify-content: flex-start; margin-top: 14px; }
+.peak-chip { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text); }
+.peak-chip .dot { width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--c5), var(--c4)); }
+
+/* Heatmap */
+.heatmap {
+  display: grid;
+  grid-template-columns: 42px repeat(24, 1fr);
+  gap: 3px;
+  overflow-x: auto;
+}
+.hm-corner, .hm-daylabel, .hm-hourlabel { font-size: 0.66rem; color: var(--muted);
+  display: flex; align-items: center; }
+.hm-daylabel { justify-content: flex-end; padding-right: 6px; font-weight: 600; }
+.hm-hourlabel { justify-content: center; }
+.hm-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 16px;
+  border-radius: 3px;
+  cursor: default;
+  position: relative;
+}
+.hm-cell:hover { outline: 1.5px solid white; }
+.hm-cell.now { outline: 2px solid var(--good); }
+.hm-cell .tip {
+  position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%);
+  background: #000; color: #fff; padding: 4px 8px; border-radius: 6px;
+  font-size: 0.72rem; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.12s; z-index: 5;
+}
+.hm-cell:hover .tip { opacity: 1; }
+
+.legend { display: flex; align-items: center; gap: 10px; margin-top: 14px;
+  font-size: 0.8rem; color: var(--muted); }
+.legend-gradient {
+  flex: 1; max-width: 260px; height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg, var(--c0), var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+}
+
+.footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 40px; }
